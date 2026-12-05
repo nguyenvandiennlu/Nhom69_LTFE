@@ -135,7 +135,12 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
                         const key = queue[0] ?? '';
                         store.dispatch(shiftHistoryQueue());
                         if (key) {
-                            store.dispatch(setHistory({ key, history, page: 1 }));
+                            const info = store.getState().chat.pageInfo[key];
+                            let page = 1;
+                            if (info?.loadingMore) {
+                                page = info.nextPage;
+                            }
+                            store.dispatch(setHistory({ key, history, page }));
                         }
                     }
 
@@ -153,7 +158,12 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
                         const rawList = room.chatData ?? room.chatMess ?? [];
                         const history = rawList.map((item) => normalizeMessage(item));
                         const key = `room:${room.name}`;
-                        store.dispatch(setHistory({ key, history, page: 1 }));
+                        const info = store.getState().chat.pageInfo[key];
+                        let page = 1;
+                        if (info?.loadingMore) {
+                            page = info.nextPage;
+                        }
+                        store.dispatch(setHistory({ key, history, page}));
                         store.dispatch(
                             setRoomInfo({
                                 roomName: room.name,
