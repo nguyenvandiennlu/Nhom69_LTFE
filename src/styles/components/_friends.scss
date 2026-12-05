@@ -5,7 +5,9 @@
   background: $body-bg-dark;
   min-width: 0;
   &__header {
-    padding: 10px 16px;
+    height: 56px;
+    flex-shrink: 0;
+    padding: 0 16px;
     border-bottom: 3px solid $border-dark;
   }
   &__title {

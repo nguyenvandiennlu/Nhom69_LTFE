@@ -13,6 +13,19 @@ $dis-user-bar: #232428;
   user-select: none;
 }
 
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 56px;
+  padding: 0 8px;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.3);
+
+  .sidebar__friends {
+    flex-grow: 1;
+  }
+}
+
 .sidebar__content {
   flex-grow: 1;
   overflow-y: auto;
