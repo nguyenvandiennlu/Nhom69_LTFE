@@ -12,6 +12,7 @@ export interface ChatState {
     roomInfo: Record<string, { own: string; users: { id: number; name: string }[] }>;
     addError: string;
     pendingHistoryQueue: string[];
+    pageInfo: Record<string, { nextPage: number; noMore: boolean; loadingMore: boolean }>;
 }
 
 const initialState: ChatState = {
@@ -23,6 +24,7 @@ const initialState: ChatState = {
     roomInfo: {},
     addError: '',
     pendingHistoryQueue: [],
+    pageInfo: {},
 };
 
 export const EMPTY_MESSAGES: Message[] = [];
@@ -80,10 +82,27 @@ const chatSlice = createSlice({
                 history.forEach((m) => map.set(m.id, m));
             }
 
-            const merged = Array.from(map.values()).sort(
-                (a, b) => new Date(a.time).getTime() - new Date(b.time).getTime()
-            );
-            state.messagesByChat[key] = merged;
+            // const merged = Array.from(map.values()).sort(
+            //     (a, b) => new Date(a.time).getTime() - new Date(b.time).getTime()
+            // );
+            state.messagesByChat[key] = Array.from(map.values()).sort((a, b) => {
+                const diff = new Date(a.time).getTime() - new Date(b.time).getTime();
+                if (diff !== 0) return diff;
+                return (Number(a.id) || 0) - (Number(b.id) || 0);
+            });
+            const info = state.pageInfo[key] ?? { nextPage: 2, noMore: false, loadingMore: false };
+            if (page === 1) {
+                if (!state.pageInfo[key]) info.noMore = history.length < 50;
+            } else {
+                info.nextPage = page + 1;
+                info.noMore = history.length < 50;
+                info.loadingMore = false;
+            }
+            state.pageInfo[key] = info;
+        },
+        startLoadMore(state, action: PayloadAction<string>) {
+            const info = state.pageInfo[action.payload];
+            if (info) info.loadingMore = true;
         },
         setChats(state, action: PayloadAction<CurrentChat[]>) {
             state.chats = action.payload;
@@ -136,6 +155,7 @@ export const {
     setOnlineStatus,
     setRoomInfo,
     setAddError,
+    startLoadMore,
 } = chatSlice.actions;
 
 export default chatSlice.reducer;
