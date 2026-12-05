@@ -215,7 +215,7 @@ export default function ChatPage() {
                 }}
             />
             <div className={`chat-nav ${navOpen ? 'chat-nav--open' : ''}`}>
-                <ServerRail />
+                {/*<ServerRail />*/}
                 <Sidebar
                     currentChat={currentChat}
                     chats={chats}
