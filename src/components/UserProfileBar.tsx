@@ -50,7 +50,7 @@ export default function UserProfileBar() {
                     <button
                         type="button"
                         className="sidebar__action-btn sidebar__action-btn--logout"
-                        data-tooltip="Đăng xuất"
+                        title="Đăng xuất"
                         onClick={handleLogout}
                     >
                         <LogOut size={20} />

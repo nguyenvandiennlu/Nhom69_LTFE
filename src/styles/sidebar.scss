@@ -94,9 +94,11 @@ $dis-user-bar: #232428;
 }
 
 .sidebar__user-bar {
-  height: 52px;
+  height: 48px;
+  margin: 0 8px 16px;
+  border-radius: 8px;
   background: $dis-user-bar;
-  padding: 0 8px;
+  padding: 0 4px 0 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -184,46 +186,6 @@ $dis-user-bar: #232428;
     background: rgba(242, 63, 67, 0.1);
   }
 
-  &[data-tooltip]::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    background-color: #111214;
-    color: #dbdee1;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    padding: 5px 9px;
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 100;
-  }
-
-  &[data-tooltip]::before {
-    content: '';
-    position: absolute;
-    bottom: calc(100% + 2px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    border-width: 6px 6px 0 6px;
-    border-style: solid;
-    border-color: #111214 transparent transparent transparent;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 100;
-  }
-
-  &[data-tooltip]:hover::after,
-  &[data-tooltip]:hover::before {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
 }
 .titleSidebar--click {
   cursor: pointer;
