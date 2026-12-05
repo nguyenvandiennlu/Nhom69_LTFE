@@ -13,6 +13,22 @@
   &__title {
     font-weight: 600;
   }
+  // Nút Thêm thành viên
+  &__action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: $text-soft;
+    cursor: pointer;
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+  }
   &__dot {
     width: 10px;
     height: 10px;
