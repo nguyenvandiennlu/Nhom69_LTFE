@@ -155,6 +155,7 @@ export const {
     setOnlineStatus,
     setRoomInfo,
     setAddError,
+    startLoadMore,
 } = chatSlice.actions;
 
 export default chatSlice.reducer;

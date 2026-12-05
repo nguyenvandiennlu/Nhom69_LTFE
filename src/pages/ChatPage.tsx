@@ -9,6 +9,7 @@ import {
     setCurrentChat,
     setOnlineStatus,
     setShowFriends,
+    startLoadMore,
 } from '../store/chatSlice';
 import { useEffect, useRef, useState } from 'react';
 import ServerRail from '../components/ServerRail';
@@ -38,7 +39,7 @@ export default function ChatPage() {
     const username = authUsername || 'PIGGY';
     const currentKey = `${currentChat.type}:${currentChat.name}`;
     const messages = useAppSelector((s) => s.chat.messagesByChat[currentKey] ?? EMPTY_MESSAGES);
-
+    const pageInfo = useAppSelector((s) => s.chat.pageInfo[currentKey]);
     // mobile: mở/đóng drawer
     const [navOpen, setNavOpen] = useState(false);
     const [membersOpen, setMembersOpen] = useState(false);
@@ -158,7 +159,16 @@ export default function ChatPage() {
         dispatch(addMessage({ message: myMsg, currentUsername: username }));
         return true;
     };
-
+    const handleLoadMore = () => {
+        if (!pageInfo || pageInfo.noMore || pageInfo.loadingMore) return;
+        dispatch(startLoadMore(currentKey));
+        if (currentChat.type === 'people') {
+            dispatch(pushHistoryQueue(currentKey));
+            sendEvent('GET_PEOPLE_CHAT_MES', { name: currentChat.name, page: pageInfo.nextPage });
+        } else {
+            sendEvent('GET_ROOM_CHAT_MES', { name: currentChat.name, page: pageInfo.nextPage });
+        }
+    };
     const handleSelectChat = (chat: CurrentChat) => {
         dispatch(setCurrentChat(chat));
         setNavOpen(false);
@@ -268,6 +278,7 @@ export default function ChatPage() {
                             messages={messages}
                             username={username}
                             currentChat={currentChat}
+                            onLoadMore={handleLoadMore}
                         />
                         <ChatInput onSend={handleSend} currentChat={currentChat} />
                     </>

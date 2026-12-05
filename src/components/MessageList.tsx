@@ -1,5 +1,5 @@
 import type { Message, CurrentChat } from '../types/message';
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useLayoutEffect , useRef } from "react";
 import MessageItem from './MessageItem';
 import { Hash, AtSign } from 'lucide-react';
 
@@ -7,17 +7,43 @@ interface Props {
     messages: Message[];
     username: string;
     currentChat: CurrentChat;
+    onLoadMore?: () => void;
 }
 
-export default function MessageList({ messages, username, currentChat }: Props) {
+export default function MessageList({ messages, username, currentChat, onLoadMore }: Props) {
     const bottomRef = useRef<HTMLDivElement>(null);
     const isRoom = currentChat.type === 'room';
     const prefix = isRoom ? '#' : '@';
-    useEffect(() => {
-        if (bottomRef.current) bottomRef.current.scrollIntoView();
+
+    const listRef = useRef<HTMLDivElement>(null);
+    const prevScrollHeight = useRef(0);
+    const prevLastId = useRef('');
+    const handleScroll = () => {
+        const el = listRef.current;
+        if (!el) return;
+        if (el.scrollTop <= 50) {
+            prevScrollHeight.current = el.scrollHeight; // nhớ chiều cao trước khi tin cũ chèn vào
+            onLoadMore?.();
+        }
+    };
+    useLayoutEffect(() => {
+        const el = listRef.current;
+        if (!el) return;
+        const lastId = messages.length > 0 ? messages[messages.length - 1].id : '';
+
+        if (prevLastId.current !== lastId) {
+            // Có tin mới ở cuối, hoặc vừa sang cuộc trò chuyện khác: cuộn xuống đáy
+            bottomRef.current?.scrollIntoView();
+        } else if (prevScrollHeight.current > 0) {
+            // Tin cũ chèn lên đầu: giữ nguyên vị trí đang xem
+            el.scrollTop += el.scrollHeight - prevScrollHeight.current;
+        }
+        prevLastId.current = lastId;
+        prevScrollHeight.current = 0;
     }, [messages]);
+
     return (
-        <div className="message-list flex-grow-1 overflow-auto">
+        <div ref={listRef} onScroll={handleScroll} className="message-list flex-grow-1 overflow-auto">
             {messages.length === 0 && (
                 <div className="message-list__empty px-3">
                     <div className="message-list__empty-icon">
