@@ -11,6 +11,7 @@ $dis-user-bar: #232428;
   flex-direction: column;
   overflow: hidden;
   user-select: none;
+  border-right: 3px solid rgba(0, 0, 0, 0.3);//line dọc
 }
 
 .sidebar__header {

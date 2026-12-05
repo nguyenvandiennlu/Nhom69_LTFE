@@ -5,7 +5,7 @@
   width: 240px;
   flex-shrink: 0;
   background: $dis-sidebar;
-  border-left: 1px solid $border-dark;
+  border-left: 3px solid $border-dark;// line dọc
   padding: 16px 8px;
   &__group-title {
     font-size: 12px;
