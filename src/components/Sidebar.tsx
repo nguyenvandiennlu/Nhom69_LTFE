@@ -23,15 +23,17 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
 
     return (
         <aside className="sidebar">
-            <div className="sidebar__content">
+            <div className="sidebar__header">
                 <div className={showFriends ? 'sidebar__friends sidebar__friends--active' : 'sidebar__friends'} onClick={onShowFriends}>
                     <Users size={20} />
                     <span>Bạn bè</span>
                 </div>
+            </div>
+            <div className="sidebar__content">
                 <div className="titleSidebar titleSidebar--click" onClick={() => setIsOpen(!isOpen)}>
                     <span>{isOpen ? 'v' : '>'} Kênh trò chuyện</span>
-                    <span 
-                        className="addRoom" 
+                    <span
+                        className="addRoom"
                         onClick={(e) => {
                             e.stopPropagation();
                             setIsCreateModalOpen(true);
@@ -54,7 +56,7 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
 
                 <div className="titleSidebar">Tin nhắn riêng — {people.length}</div>
                 {people.map(person => (
-                    <div 
+                    <div
                         key={person.name}
                         className={!showFriends && currentChat.type === 'people' && currentChat.name === person.name ? 'user userActive' : 'user'}
                         onClick={() => onSelectChat(person)}
@@ -67,7 +69,7 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
 
             <UserProfileBar />
 
-            <CreateRoomModal 
+            <CreateRoomModal
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
             />

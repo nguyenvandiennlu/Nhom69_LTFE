@@ -5,7 +5,7 @@
   width: 240px;
   flex-shrink: 0;
   background: $dis-sidebar;
-  border-left: 1px solid $border-dark;
+  border-left: 3px solid $border-dark;// line dọc
   padding: 16px 8px;
   &__group-title {
     font-size: 12px;
@@ -14,11 +14,16 @@
     padding: 16px 8px 4px;
   }
   &__search {
+    display: flex;
+    align-items: center;
+    height: 56px;
     margin: -16px -8px 0;
-    padding: 12px 8px;
-    border-bottom: 1px solid $border-dark;
+    padding: 0 8px;
+    border-bottom: 3px solid $border-dark;
   }
   &__search-box {
+    flex-grow: 1;
+    min-width: 0;
     background: $dis-rail;
     border-radius: 6px;
     padding: 4px 8px;
