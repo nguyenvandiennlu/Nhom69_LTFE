@@ -18,7 +18,7 @@ import MessageList from '../components/MessageList';
 import ChatInput from '../components/ChatInput';
 import MemberList from '../components/MemberList';
 import { encodeEmoji } from '../services/messageUtils';
-import { Hash, AtSign, Menu, Users } from 'lucide-react';
+import { Hash, AtSign, Menu, Users, UserPlus } from 'lucide-react';
 import type { Message, CurrentChat } from '../types/message';
 import FriendsPage from '../components/FriendsPage';
 import type { Member } from '../types/Member';
@@ -246,9 +246,14 @@ export default function ChatPage() {
                     )}
                     {showFriends && <span className="flex-grow-1"></span>}
                     {!showFriends && currentChat.type === 'room' && (
-                        <button type="button" className="chat-mobile-bar__btn" title="Thành viên" onClick={() => setMembersOpen(true)}>
-                            <Users size={20} />
-                        </button>
+                        <>
+                            <button type="button" className="chat-mobile-bar__btn" title="Thêm thành viên">
+                                <UserPlus size={20} />
+                            </button>
+                            <button type="button" className="chat-mobile-bar__btn" title="Thành viên" onClick={() => setMembersOpen(true)}>
+                                <Users size={20} />
+                            </button>
+                        </>
                     )}
                 </div>
                 {showFriends ? (
@@ -272,6 +277,11 @@ export default function ChatPage() {
                             </span>
                             <span className={`chat-main__dot chat-main__dot--${status}`}></span>
                             <span className="chat-main__status">{status}</span>
+                            {currentChat.type === 'room' && (
+                                <button type="button" className="chat-main__action ms-auto" title="Thêm thành viên">
+                                    <UserPlus size={20} />
+                                </button>
+                            )}
                         </header>
 
                         <MessageList
