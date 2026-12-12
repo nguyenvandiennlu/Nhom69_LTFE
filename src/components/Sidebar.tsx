@@ -34,7 +34,7 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
             <div className="sidebar__content">
                 <div className="titleSidebar titleSidebar--click" onClick={() => setIsOpen(!isOpen)}>
                     <span className="titleSidebar__label">
-                        <ChevronRight size={14} className={isOpen ? 'titleSidebar__arrow titleSidebar__arrow--open' : 'titleSidebar__arrow'} />
+                        <ChevronRight size={14} strokeWidth={4} className={isOpen ? 'titleSidebar__arrow titleSidebar__arrow--open' : 'titleSidebar__arrow'} />
                         Kênh trò chuyện
                     </span>
                     <span
