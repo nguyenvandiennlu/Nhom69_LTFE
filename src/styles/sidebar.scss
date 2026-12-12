@@ -55,6 +55,36 @@ $dis-user-bar: #232428;
 .titleSidebar:first-child {
   cursor: pointer;
 }
+//show/hiden list room
+.titleSidebar__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.titleSidebar__arrow {
+  transition: transform 0.15s;
+
+  &--open {
+    transform: rotate(90deg);
+  }
+}
+
+// add room
+.addRoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+}
 
 .room {
   padding: 6px 8px;

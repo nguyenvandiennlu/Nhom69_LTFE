@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Hash,Users  } from "lucide-react";
+import { Hash, Users, ChevronRight, Plus } from "lucide-react";
 import type { CurrentChat } from '../types/message';
 import UserProfileBar from "./UserProfileBar";
 import CreateRoomModal from "./CreateRoomModal";
@@ -33,7 +33,10 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
             </div>
             <div className="sidebar__content">
                 <div className="titleSidebar titleSidebar--click" onClick={() => setIsOpen(!isOpen)}>
-                    <span>{isOpen ? 'v' : '>'} Kênh trò chuyện</span>
+                    <span className="titleSidebar__label">
+                        <ChevronRight size={14} className={isOpen ? 'titleSidebar__arrow titleSidebar__arrow--open' : 'titleSidebar__arrow'} />
+                        Kênh trò chuyện
+                    </span>
                     <span
                         className="addRoom"
                         onClick={(e) => {
@@ -42,7 +45,7 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
                         }}
                         title="Thêm kênh trò chuyện"
                     >
-                        +
+                        <Plus size={20} />
                     </span>
                 </div>
                 {isOpen && rooms.map(room => (
