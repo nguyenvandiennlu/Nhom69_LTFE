@@ -5,12 +5,15 @@ import { useAppSelector } from '../store/hooks';
 import { store } from '../store';
 import { normalizeRoomName } from '../services/messageUtils';
 
+const LINE = '1px solid rgba(0, 0, 0, 0.3)';
+
 interface Props {
     isOpen: boolean;
     onClose: () => void;
+    onSwitchToJoin: () => void;
 }
 
-export default function CreateRoomModal({ isOpen, onClose }: Props) {
+export default function CreateRoomModal({ isOpen, onClose, onSwitchToJoin }: Props) {
     const [roomName, setRoomName] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -130,27 +133,42 @@ export default function CreateRoomModal({ isOpen, onClose }: Props) {
     };
 
     return (
-        <div 
+        <div
             className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
             style={{ backgroundColor: 'rgba(0, 0, 0, 0.7)', zIndex: 1050 }}
             onClick={handleClose}
         >
-            <div 
+            <div
                 className="rounded-3 overflow-hidden"
-                style={{ 
-                    width: '440px', 
-                    maxWidth: '90vw', 
-                    backgroundColor: '#313338', 
+                style={{
+                    width: '440px',
+                    maxWidth: '90vw',
+                    backgroundColor: '#313338',
                     color: '#dbdee1',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)' 
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)'
                 }}
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="d-flex align-items-center justify-content-between p-3 pb-2">
-                    <h5 className="m-0 fw-bold text-white">Tạo kênh trò chuyện</h5>
-                    <button 
-                        type="button" 
-                        className="btn btn-link text-secondary p-0 text-decoration-none"
+                <div className="d-flex" style={{ height: '56px', borderBottom: LINE }}>
+                    <div
+                        className="d-flex align-items-center justify-content-center fw-bold text-white text-nowrap"
+                        style={{ flex: 1, fontSize: '1.1rem', borderRight: LINE, backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
+                    >
+                        Tạo kênh
+                    </div>
+                    <button
+                        type="button"
+                        className="btn btn-link p-0 rounded-0 fw-bold text-decoration-none text-nowrap"
+                        style={{ flex: 1, fontSize: '1.1rem', color: '#949ba4', borderRight: LINE }}
+                        onClick={onSwitchToJoin}
+                        disabled={isSubmitting}
+                    >
+                        Tham gia kênh
+                    </button>
+                    <button
+                        type="button"
+                        className="btn btn-link text-secondary p-0 rounded-0 text-decoration-none d-flex align-items-center justify-content-center"
+                        style={{ width: '56px', flexShrink: 0 }}
                         onClick={handleClose}
                         disabled={isSubmitting}
                     >
@@ -159,16 +177,16 @@ export default function CreateRoomModal({ isOpen, onClose }: Props) {
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                    <div className="p-3 pt-1">
+                    <div className="p-3">
                         <label className="d-block text-uppercase fw-bold mb-2" style={{ fontSize: '12px', color: '#b5bac1' }}>
                             Tên kênh
                         </label>
-                        <div 
+                        <div
                             className="d-flex align-items-center rounded-2 px-2"
                             style={{ backgroundColor: '#1e1f22', border: '1px solid rgba(0,0,0,0.3)' }}
                         >
                             <Hash size={18} className="text-secondary me-2" />
-                            <input 
+                            <input
                                 type="text"
                                 className="form-control bg-transparent border-0 text-white shadow-none px-0"
                                 placeholder="kênh mới"
@@ -189,20 +207,20 @@ export default function CreateRoomModal({ isOpen, onClose }: Props) {
                         )}
                     </div>
 
-                    <div 
+                    <div
                         className="d-flex align-items-center justify-content-end gap-2 p-3"
                         style={{ backgroundColor: '#2b2d31' }}
                     >
-                        <button 
-                            type="button" 
+                        <button
+                            type="button"
                             className="btn btn-link text-white text-decoration-none px-3"
                             onClick={handleClose}
                             disabled={isSubmitting}
                         >
                             Hủy
                         </button>
-                        <button 
-                            type="submit" 
+                        <button
+                            type="submit"
                             className="btn btn-primary px-4 fw-medium"
                             style={{ backgroundColor: '#5865f2', borderColor: '#5865f2' }}
                             disabled={!roomName.trim() || isSubmitting}
