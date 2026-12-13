@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Hash,Users  } from "lucide-react";
+import { Hash, Users, ChevronRight, Plus } from "lucide-react";
 import type { CurrentChat } from '../types/message';
 import UserProfileBar from "./UserProfileBar";
 import CreateRoomModal from "./CreateRoomModal";
+import JoinRoomModal from "./JoinRoomModal";
 import '../styles/sidebar.scss';
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
 export default function Sidebar({ currentChat, chats, onSelectChat, showFriends, onShowFriends,onlineMap }: Props) {
     const [isOpen, setIsOpen] = useState(true);
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+    const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
 
     const rooms = chats.filter((c) => c.type === 'room');
     const people = chats.filter((c) => c.type === 'people');
@@ -31,16 +33,19 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
             </div>
             <div className="sidebar__content">
                 <div className="titleSidebar titleSidebar--click" onClick={() => setIsOpen(!isOpen)}>
-                    <span>{isOpen ? 'v' : '>'} Kênh trò chuyện</span>
+                    <span className="titleSidebar__label">
+                        <ChevronRight size={14} strokeWidth={4} className={isOpen ? 'titleSidebar__arrow titleSidebar__arrow--open' : 'titleSidebar__arrow'} />
+                        Kênh trò chuyện
+                    </span>
                     <span
                         className="addRoom"
                         onClick={(e) => {
                             e.stopPropagation();
                             setIsCreateModalOpen(true);
                         }}
-                        title="Tạo kênh mới"
+                        title="Thêm kênh trò chuyện"
                     >
-                        +
+                        <Plus size={20} />
                     </span>
                 </div>
                 {isOpen && rooms.map(room => (
@@ -54,7 +59,7 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
                     </div>
                 ))}
 
-                <div className="titleSidebar">Tin nhắn riêng — {people.length}</div>
+                <div className="titleSidebar">Tin nhắn riêng - {people.length}</div>
                 {people.map(person => (
                     <div
                         key={person.name}
@@ -72,6 +77,19 @@ export default function Sidebar({ currentChat, chats, onSelectChat, showFriends,
             <CreateRoomModal
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
+                onSwitchToJoin={() => {
+                    setIsCreateModalOpen(false);
+                    setIsJoinModalOpen(true);
+                }}
+            />
+
+            <JoinRoomModal
+                isOpen={isJoinModalOpen}
+                onClose={() => setIsJoinModalOpen(false)}
+                onSwitchToCreate={() => {
+                    setIsJoinModalOpen(false);
+                    setIsCreateModalOpen(true);
+                }}
             />
         </aside>
     );

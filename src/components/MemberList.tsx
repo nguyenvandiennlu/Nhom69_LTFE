@@ -35,7 +35,7 @@ export default function MemberList({ members }: Props) {
             </div>
             {onlineMembers.length > 0 && (
             <div className="member-list__group-title">
-                Trực tuyến — {onlineMembers.length}
+                Trực tuyến - {onlineMembers.length}
             </div>
             )}
             {onlineMembers.map((m) => (
@@ -43,7 +43,7 @@ export default function MemberList({ members }: Props) {
             ))}
             {offlineMembers.length > 0 && (
             <div className="member-list__group-title">
-                Ngoại tuyến — {offlineMembers.length}
+                Ngoại tuyến - {offlineMembers.length}
             </div>
             )}
             {offlineMembers.map((m) => (
