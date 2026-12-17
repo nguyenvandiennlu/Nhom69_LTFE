@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Send } from 'lucide-react';
+import { Send, Paperclip } from 'lucide-react';
 import EmojiPickerButton from './EmojiPickerButton';
 import type { CurrentChat } from '../types/message';
 
@@ -25,6 +25,32 @@ export default function ChatInput({ onSend, currentChat }: Props) {
         textareaRef.current?.focus();
     };
 
+    const fileRef = useRef<HTMLInputElement>(null);
+    const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+
+        if (!file) return;
+
+        const form = new FormData();
+        form.append('file', file);
+        form.append('upload_preset', 'appchat');
+
+        fetch('https://api.cloudinary.com/v1_1/w99ceyxk/upload', {
+            method: 'POST',
+            body: form
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (file.type.startsWith('image/')) {
+                    onSend(`[img]${data.secure_url}`);
+                } else {
+                    onSend(`[file]${data.secure_url}|${file.name}`);
+                }
+
+                e.target.value = '';
+            });
+    };
+
     return (
         <div className="chat-input px-3 pb-3">
             <div className="chat-input__bar d-flex align-items-center gap-2">
@@ -43,6 +69,10 @@ export default function ChatInput({ onSend, currentChat }: Props) {
                     placeholder={`Nhắn ${currentChat.type === 'room' ? '#' : '@'}${currentChat.name}`}
                 />
                 <EmojiPickerButton onSelectEmoji={handleSelectEmoji} />
+                <input ref={fileRef} type="file" hidden onChange={handleFile} />
+                <button type="button" className="btn btn-sm" onClick={() => fileRef.current?.click()}>
+                    <Paperclip size={18} />
+                </button>
                 <button 
                     type="button"
                     className="btn btn-primary btn-sm d-flex align-items-center gap-1" 

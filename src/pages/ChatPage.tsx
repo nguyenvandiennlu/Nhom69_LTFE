@@ -9,7 +9,7 @@ import {
     setCurrentChat,
     setOnlineStatus,
     setShowFriends,
-    startLoadMore, removeChat,
+    startLoadMore,
 } from '../store/chatSlice';
 import { useEffect, useRef, useState } from 'react';
 // import ServerRail from '../components/ServerRail';
@@ -18,8 +18,7 @@ import MessageList from '../components/MessageList';
 import ChatInput from '../components/ChatInput';
 import MemberList from '../components/MemberList';
 import { encodeEmoji } from '../services/messageUtils';
-import { Hash, AtSign, Menu, Users,LogOut  } from 'lucide-react';
-import ConfirmDialog from '../components/ConfirmDialog';
+import { Hash, AtSign, Menu, Users } from 'lucide-react';
 import type { Message, CurrentChat } from '../types/message';
 import FriendsPage from '../components/FriendsPage';
 import type { Member } from '../types/Member';
@@ -48,9 +47,6 @@ export default function ChatPage() {
     const checkingUser = useRef('');
     const onlineQueue = useRef<string[]>([]);
     const checkingOnline = useRef('');
-
-    const [leaveOpen, setLeaveOpen] = useState(false);
-    const leavingRoom = useRef('');
 
     const askNextOnline = () => {
         const name = onlineQueue.current.shift();
@@ -114,18 +110,6 @@ export default function ChatPage() {
             }
             askNextOnline();
         }
-
-        if (lastMessage.event === 'OUT_ROOM' && leavingRoom.current !== '') {
-            const name = leavingRoom.current;
-            leavingRoom.current = '';
-            if (lastMessage.status === 'success') {
-                dispatch(removeChat({ name, type: 'room' }));
-                dispatch(setShowFriends(true));
-                dispatch(showToast('Đã rời phòng "' + name + '"'));
-            } else {
-                dispatch(showToast('Không thể rời phòng: phòng không tồn tại, bạn không phải thành viên hoặc bạn là chủ phòng'));
-            }
-        }
     }, [lastMessage, dispatch]);
 
     useEffect(() => {
@@ -147,7 +131,6 @@ export default function ChatPage() {
     }, [showFriends, chats]);
 
     const info = roomInfo[currentChat.name];
-    const isOwner = info?.own === username;
 
     useEffect(() => {
         if (showFriends || currentChat.type !== 'room' || !info) return;
@@ -175,15 +158,6 @@ export default function ChatPage() {
         };
         dispatch(addMessage({ message: myMsg, currentUsername: username }));
         return true;
-    };
-    const handleLeaveRoom = () => {
-        setLeaveOpen(false);
-        if (!navigator.onLine || status !== 'open') {
-            dispatch(showToast('Chưa kết nối tới máy chủ, không thể rời phòng'));
-            return;
-        }
-        leavingRoom.current = currentChat.name;
-        sendEvent('OUT_ROOM', { name: currentChat.name });
     };
     const handleLoadMore = () => {
         if (!pageInfo || pageInfo.noMore || pageInfo.loadingMore) return;
@@ -296,11 +270,6 @@ export default function ChatPage() {
                                 )}
                                 {currentChat.name}
                             </span>
-                            {currentChat.type === 'room' && !isOwner && (
-                                <button className="chat-main__leave" title="Rời phòng" onClick={() => setLeaveOpen(true)}>
-                                    <LogOut size={18} />
-                                </button>
-                            )}
                             <span className={`chat-main__dot chat-main__dot--${status}`}></span>
                             <span className="chat-main__status">{status}</span>
                         </header>
@@ -320,15 +289,6 @@ export default function ChatPage() {
                     <MemberList members={members} />
                 </div>
             )}
-            <ConfirmDialog
-                isOpen={leaveOpen}
-                title="Rời phòng"
-                message={`Bạn sẽ không còn nhận tin nhắn từ phòng "${currentChat.name}" nữa. Muốn quay lại phải tham gia lại.`}
-                confirmText="Rời phòng"
-                cancelText="Ở lại"
-                onConfirm={handleLeaveRoom}
-                onCancel={() => setLeaveOpen(false)}
-            />
         </div>
     );
 }

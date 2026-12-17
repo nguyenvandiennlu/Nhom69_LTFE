@@ -53,7 +53,14 @@ export default function MessageItem({ message, isOwn, isGrouped}: Props) {
                             </span>
                         </div>
                     )}
-                    <div className="message__text">{message.text}</div>
+                    <div className="message__text">
+                        {message.text.startsWith('[img]') ? (
+                            <img src={message.text.slice(5)} style={{ maxWidth: 300, borderRadius: 8 }} />
+                        ) : message.text.startsWith('[file]') ? (
+                            <a href={message.text.slice(6).split('|')[0]} target="_blank">
+                                [file] {message.text.split('|')[1]}
+                            </a>
+                        ) : (message.text)}</div>
                 </div>
 
                 <div className="message__toolbar">
