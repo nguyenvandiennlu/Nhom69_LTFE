@@ -141,3 +141,21 @@ $toggle-space: $toggle-width + $toggle-gap * 2;
     cursor: not-allowed;
   }
 }
+// ForgotPasswordPage.tsx
+.infoLogin {
+  margin-top: 16px;
+  padding: 10px 12px;
+  font-size: 13px;
+  background: rgba(88, 101, 242, 0.15);
+  border-left: 3px solid $primary;
+  border-radius: 4px;
+}
+
+.noteLogin {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  color: #b5bac1;
+  text-align: center;
+}
