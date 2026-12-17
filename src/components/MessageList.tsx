@@ -22,7 +22,7 @@ export default function MessageList({ messages, username, currentChat, onLoadMor
         const el = listRef.current;
         if (!el) return;
         if (el.scrollTop <= 50) {
-            prevScrollHeight.current = el.scrollHeight; // nhớ chiều cao trước khi tin cũ chèn vào
+            prevScrollHeight.current = el.scrollHeight;
             onLoadMore?.();
         }
     };
@@ -32,10 +32,8 @@ export default function MessageList({ messages, username, currentChat, onLoadMor
         const lastId = messages.length > 0 ? messages[messages.length - 1].id : '';
 
         if (prevLastId.current !== lastId) {
-            // Có tin mới ở cuối, hoặc vừa sang cuộc trò chuyện khác: cuộn xuống đáy
             bottomRef.current?.scrollIntoView();
         } else if (prevScrollHeight.current > 0) {
-            // Tin cũ chèn lên đầu: giữ nguyên vị trí đang xem
             el.scrollTop += el.scrollHeight - prevScrollHeight.current;
         }
         prevLastId.current = lastId;

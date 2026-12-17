@@ -115,6 +115,14 @@ const chatSlice = createSlice({
                 state.chats.push(action.payload);
             }
         },
+        removeChat(state, action: PayloadAction<CurrentChat>) {
+            const { name, type } = action.payload;
+            state.chats = state.chats.filter((c) => !(c.name === name && c.type === type));
+            const key = `${type}:${name}`;
+            delete state.messagesByChat[key];
+            delete state.pageInfo[key];
+            if (type === 'room') delete state.roomInfo[name];
+        },
         setCurrentChat(state, action: PayloadAction<CurrentChat>) {
             state.currentChat = action.payload;
             state.showFriends = false;
@@ -156,6 +164,7 @@ export const {
     setRoomInfo,
     setAddError,
     startLoadMore,
+    removeChat,
 } = chatSlice.actions;
 
 export default chatSlice.reducer;
