@@ -47,6 +47,10 @@ export default function LoginPage() {
     const handleLogin = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (pending) return;
+        if (!/^[a-zA-Z0-9_]+$/.test(userName.trim())) {
+            setLoginError('Tên đăng nhập chỉ gồm chữ, số và dấu gạch dưới');
+            return;
+        }
         if (status !== 'open') {
             setLoginError('Chưa kết nối được tới server');
             return;
@@ -112,6 +116,11 @@ export default function LoginPage() {
                 >
                     Đăng nhập
                 </button>
+
+                <div className="mt-3 text-center">
+                    Không nhớ mật khẩu? <Link to="/forgot-password">Quên mật khẩu</Link>
+                </div>
+
                 <div className="mt-3 text-center">
                     Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
                 </div>
