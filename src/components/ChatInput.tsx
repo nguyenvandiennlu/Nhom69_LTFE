@@ -2,6 +2,8 @@ import { useState, useRef } from 'react';
 import { Send, Paperclip } from 'lucide-react';
 import EmojiPickerButton from './EmojiPickerButton';
 import type { CurrentChat } from '../types/message';
+import { useAppDispatch } from '../store/hooks';
+import { showToast } from '../store/uiSlice';
 
 interface Props {
     onSend: (text: string) => boolean | void;
@@ -11,6 +13,7 @@ interface Props {
 export default function ChatInput({ onSend, currentChat }: Props) {
     const [text, setText] = useState('');
     const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const dispatch = useAppDispatch();
 
     const handleSend = () => {
         if (!text.trim()) return;
@@ -28,8 +31,19 @@ export default function ChatInput({ onSend, currentChat }: Props) {
     const fileRef = useRef<HTMLInputElement>(null);
     const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-
         if (!file) return;
+        if (file.size > 10 * 1024 * 1024) {
+            dispatch(showToast('File quá lớn, tối đa 10MB'));
+            e.target.value = '';
+            return;
+        }
+        const name = file.name.toLowerCase();
+        if (name.endsWith('.exe') || name.endsWith('.bat') || name.endsWith('.msi') || name.endsWith('.js')) {
+            dispatch(showToast('Loại file này không được phép gửi'));
+            e.target.value = '';
+            return;
+        }
+
 
         const form = new FormData();
         form.append('file', file);
